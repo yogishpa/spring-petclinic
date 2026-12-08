@@ -89,6 +89,7 @@ class VisitController {
 	// called
 	@GetMapping("/owners/{ownerId}/pets/{petId}/visits/new")
 	public String initNewVisitForm() {
+		System.out.println("DEBUG initNewVisitForm called");
 		return "pets/createOrUpdateVisitForm";
 	}
 
@@ -97,6 +98,8 @@ class VisitController {
 	@PostMapping("/owners/{ownerId}/pets/{petId}/visits/new")
 	public String processNewVisitForm(@ModelAttribute Owner owner, @PathVariable int petId, @Valid Visit visit,
 			BindingResult result, RedirectAttributes redirectAttributes) {
+		System.out.println("DEBUG visit petId=" + petId + " owner=" + owner.getId() + " date=" + visit.getDate()
+				+ " desc=" + visit.getDescription());
 		if (visit.getDate() != null && !visit.getDate().isAfter(LocalDate.now())) {
 			result.rejectValue("date", "typeMismatch.visitDate");
 		}
