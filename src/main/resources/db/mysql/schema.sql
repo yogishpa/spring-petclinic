@@ -54,3 +54,15 @@ CREATE TABLE IF NOT EXISTS visits (
   description VARCHAR(255),
   FOREIGN KEY (pet_id) REFERENCES pets(id)
 ) engine=InnoDB;
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  id INT(4) UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  entity_type VARCHAR(20) NOT NULL,
+  entity_id INT,
+  action VARCHAR(20) NOT NULL,
+  actor VARCHAR(100),
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  before_json LONGTEXT,
+  after_json LONGTEXT,
+  INDEX audit_log_entity_type_created_at (entity_type, created_at)
+) engine=InnoDB;
