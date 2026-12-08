@@ -94,6 +94,22 @@ or
 docker compose up postgres
 ```
 
+## Audit logging
+
+Every insert, update and delete of `Owner`, `Pet` and `Visit` is written to the `audit_log` table
+(`id`, `entity_type`, `entity_id`, `action`, `actor`, `created_at`, `before_json`, `after_json`).
+The table is defined in `db/h2`, `db/mysql` and `db/postgres` `schema.sql`.
+
+**Actor.** The actor is the value of the `X-Actor` request header. It is not authenticated: it is a claimed
+actor and anyone can set it to anything. Without the header the actor is `anonymous`; outside a web request it is `system`.
+
+**Reading the log.** `GET /audit` returns `{content, page, size, totalElements, totalPages}`, newest first.
+Params: `entity` (`Owner`, `Pet`, `Visit`), `from` and `to` (ISO-8601 instants), `page` (default 0, must be >= 0)
+and `size` (default 20, 1..100). Bad input gives HTTP 400.
+
+**Warning.** `/audit` exposes personal data (names, addresses, phone numbers in the before/after JSON) and has no authentication.
+Do not expose it to untrusted networks.
+
 ## Test Applications
 
 At development time we recommend you use the test applications set up as `main()` methods in `PetClinicIntegrationTests` (using the default H2 database and also adding Spring Boot Devtools), `MySqlTestApplication` and `PostgresIntegrationTests`. These are set up so that you can run the apps in your IDE to get fast feedback and also run the same classes as integration tests against the respective database. The MySql integration tests use Testcontainers to start the database in a Docker container, and the Postgres tests use Docker Compose to do the same thing.
