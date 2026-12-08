@@ -17,7 +17,6 @@ package org.springframework.samples.petclinic.audit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -49,7 +48,6 @@ class AuditEndpointTests {
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void returnsPageShape() {
 		ResponseEntity<String> r = get("/audit");
 		assertThat(r.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -57,19 +55,16 @@ class AuditEndpointTests {
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void defaultSizeIs20() {
 		assertThat(get("/audit").getBody()).contains("\"size\":20");
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void honoursPageAndSize() {
 		assertThat(get("/audit?page=1&size=5").getBody()).contains("\"page\":1", "\"size\":5");
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void sizeAbove100IsCappedOrRejected() {
 		ResponseEntity<String> r = get("/audit?size=101");
 		assertThat(r.getStatusCode().value()).isIn(200, 400);
@@ -79,13 +74,11 @@ class AuditEndpointTests {
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void size100IsAccepted() {
 		assertThat(get("/audit?size=100").getStatusCode()).isEqualTo(HttpStatus.OK);
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void filtersByEntity() {
 		ResponseEntity<String> r = get("/audit?entity=OWNER");
 		assertThat(r.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -93,45 +86,38 @@ class AuditEndpointTests {
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void badEntityIs400() {
 		assertThat(get("/audit?entity=CAT").getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void badFromIs400() {
 		assertThat(get("/audit?from=yesterday").getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void badToIs400() {
 		assertThat(get("/audit?to=tomorrow").getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void fromAfterToIs400() {
 		assertThat(get("/audit?from=2030-01-02T00:00:00Z&to=2030-01-01T00:00:00Z").getStatusCode())
 			.isEqualTo(HttpStatus.BAD_REQUEST);
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void validRangeIs200() {
 		assertThat(get("/audit?from=2030-01-01T00:00:00Z&to=2030-01-02T00:00:00Z").getStatusCode())
 			.isEqualTo(HttpStatus.OK);
 	}
 
 	@Test
-	@Disabled("needs item 2")
 	void negativePageIs400() {
 		assertThat(get("/audit?page=-1").getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
 	}
 
 	@Test
-	@Disabled("needs items 1 and 2")
 	void actorHeaderIsRecordedForWebChange() {
 		ResponseEntity<String> r = client().post()
 			.uri("/owners/new")
@@ -145,7 +131,6 @@ class AuditEndpointTests {
 	}
 
 	@Test
-	@Disabled("needs items 1 and 2")
 	void missingActorHeaderIsAnonymous() {
 		client().post()
 			.uri("/owners/new")
@@ -157,7 +142,6 @@ class AuditEndpointTests {
 	}
 
 	@Test
-	@Disabled("needs item 1")
 	void actorHeaderIsTruncatedTo100() {
 		client().post()
 			.uri("/owners/new")
